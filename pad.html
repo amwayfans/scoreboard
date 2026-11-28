@@ -92,6 +92,59 @@
   .opsnote{font-size:13.5px;line-height:1.6;color:#a8bccf;background:#0d1725;
       border:1px dashed #2b3f57;border-radius:12px;padding:10px 12px}
   .opsnote b{color:#eaf3ff}
+
+  /* ===== 20 張卡牌：編號按鈕格 ===== */
+  .cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+  .cchip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:3px;min-height:60px;padding:6px 2px;border-radius:13px;border:1px solid #2b3f57;
+      background:#182635;color:#eaf3ff;font-weight:900;font-size:21px;line-height:1;
+      font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cchip:active{transform:scale(.95);background:#20364a}
+  .cchip .cn{font-size:21px;font-weight:900}
+  .cchip .cs{font-size:9.5px;font-weight:700;color:#9fb3c8;letter-spacing:.02em;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .cchip[data-cat="精準打擊"]{border-bottom:3px solid #3B82F6}
+  .cchip[data-cat="範圍擴散"]{border-bottom:3px solid #A855F7}
+  .cchip[data-cat="圍攻利益"]{border-bottom:3px solid #2DD4BF}
+  .cchip.hasCalc::after{content:"算";position:absolute;top:4px;right:5px;font-size:9px;
+      font-weight:900;color:#0b1622;background:#7DD3FC;border-radius:5px;padding:1px 3px}
+
+  /* ===== 卡牌內容視窗 ===== */
+  #cardModal{position:fixed;inset:0;z-index:70;background:rgba(3,7,12,.86);
+      display:flex;align-items:flex-end;justify-content:center}
+  #cardModal[hidden]{display:none}
+  #cardModal .sheet{width:100%;max-width:560px;max-height:90vh;background:#0f1a26;
+      border-top:3px solid #3B82F6;border-radius:20px 20px 0 0;display:flex;flex-direction:column;
+      box-shadow:0 -12px 40px rgba(0,0,0,.6)}
+  #cardModal .stop{display:flex;align-items:center;gap:12px;padding:16px 16px 12px;
+      border-bottom:1px solid #22384d}
+  #cardModal .mno{display:inline-flex;align-items:center;justify-content:center;flex:none;
+      min-width:56px;height:48px;padding:0 10px;border-radius:13px;background:#1e3a5f;
+      color:#eaf3ff;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+  #cardModal .mtitles{flex:1;min-width:0}
+  #cardModal .mname{display:block;font-size:21px;font-weight:900;color:#fff;line-height:1.25}
+  #cardModal .men{display:block;font-size:13px;font-weight:700;color:#8fa3b8;margin-top:2px}
+  #cardModal .mclose{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #2b3f57;
+      background:#182635;color:#cfe0f2;font-size:20px;font-weight:900;cursor:pointer}
+  #cardModal .mbody{padding:14px 16px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #cardModal .mcat{display:inline-block;font-size:13px;font-weight:900;color:#dbe9f7;
+      background:#182635;border:1px solid #2b3f57;border-radius:999px;padding:4px 12px}
+  #cardModal .mrole{margin:12px 0 0;font-size:17px;font-weight:800;color:#8ee7ff;line-height:1.5}
+  #cardModal h5{margin:18px 0 6px;font-size:14px;font-weight:900;color:#8fa3b8;letter-spacing:.08em}
+  #cardModal .meff{margin:0;font-size:17.5px;line-height:1.62;color:#eaf3ff;font-weight:700}
+  #cardModal .mtips{margin:0;padding-left:0;list-style:none}
+  #cardModal .mtips li{position:relative;padding-left:20px;margin:9px 0;
+      font-size:16px;line-height:1.6;color:#cfe0f2}
+  #cardModal .mtips li::before{content:"▍";position:absolute;left:0;color:#3B82F6;font-weight:900}
+  #cardModal .mwarn{margin:16px 0 0;padding:12px 14px;border-radius:12px;
+      background:#2a1d08;border:1px solid #5c421a;font-size:15.5px;line-height:1.55;color:#ffd89a;font-weight:700}
+  #cardModal .sfoot{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+      border-top:1px solid #22384d}
+  #cardModal .sfoot button{flex:1;min-height:54px;border-radius:13px;font-size:18px;font-weight:900;
+      border:1px solid #2b3f57;background:#182635;color:#dbe9f7;cursor:pointer}
+  #cardModal .sfoot .jump{background:#0e3a5c;border-color:#1e5f8c;color:#bfe8ff}
+  #cardModal .sfoot .jump[hidden]{display:none}
+  #cardModal .sfoot .ok{background:#1f3b26;border-color:#2f6b3b;color:#c8f7d4}
   .op.warn h4 .num{background:#4a3312;color:#ffd89a}
   .op h4 .tag{font-size:13px;font-weight:700;color:#a8bccf;background:#0d1725;
       border:1px solid #2b3f57;border-radius:999px;padding:3px 10px}
@@ -165,6 +218,37 @@
   <div class="st" style="margin-top:6px">留空＝不顯示卡牌橫幅</div>
 </div>
 </details>
+
+<details class="card" id="cardBox" open>
+  <summary>20 張卡牌（點編號看內容）</summary>
+  <div class="cgrid" id="cgrid"></div>
+</details>
+
+<div id="cardModal" hidden>
+  <div class="sheet">
+    <div class="stop">
+      <span class="mno" id="mNo">00</span>
+      <div class="mtitles">
+        <b class="mname" id="mName">卡名</b>
+        <span class="men" id="mEn"></span>
+      </div>
+      <button class="mclose" onclick="closeCard()">✕</button>
+    </div>
+    <div class="mbody">
+      <span class="mcat" id="mCat"></span>
+      <p class="mrole" id="mRole"></p>
+      <h5>核心效果</h5>
+      <p class="meff" id="mEff"></p>
+      <h5>使用方式</h5>
+      <ul class="mtips" id="mTips"></ul>
+      <p class="mwarn" id="mWarn"></p>
+    </div>
+    <div class="sfoot">
+      <button class="jump" id="mJump" onclick="jumpCalc()">跳到算式</button>
+      <button class="ok" onclick="closeCard()">關閉</button>
+    </div>
+  </div>
+</div>
 
 <details class="card ops" id="opsBox"><summary>卡牌算式（依卡牌編號排序）</summary>
 <div class="opsbody">
@@ -680,6 +764,80 @@ function setConn(ok){
 buildTeams();
 render(state);        // 先畫出上次的分數（重開也不會掉）
 connect();            // 連上後立刻廣播目前狀態給大螢幕
+// ================= 20 張卡牌：編號格 + 內容視窗 =================
+const CARDS = [{"no": "01", "name": "量子糾纏複製器", "en": "Quantum Entangler", "cat": "精準打擊", "catEn": "PRECISION", "role": "把我方直接複製到全場最高分。", "effect": "指定任一隊伍，強行將我方的分數同步為「目前隊伍的最高分數」（我方加分，對方不扣分）。", "tips": ["愈早打愈沒價值：等場上最高分已經被拉高再開，才叫複製。", "挑「有人剛衝上去」的那一刻打，我方一次跳到同樣高度。", "對方不扣分 → 不會結仇，適合落後時無痛反超。"], "warn": "它是純追分卡，別指望它壓制任何人。"}, {"no": "02", "name": "黑洞引力晶片", "en": "Black Hole Gravity", "cat": "精準打擊", "catEn": "PRECISION", "role": "一來一回，差距現賺 60% 。", "effect": "指定任一隊伍，強行吸取對方總分數的 30% 充公到我方帳戶。", "tips": ["打在分數最高或第二高的隊，絕對值最大。", "後段打比前段痛（分數基數變大），但別拖到最後一輪。", "它會讓人記仇；若後面有投票、結盟機制，先想好誰會記住。"], "warn": "對手 − 30% 、我方 +30% ，是全部卡裡性價比最穩的差距卡。"}, {"no": "03", "name": "時空倒轉沙漏", "en": "Time Inversion", "cat": "精準打擊", "catEn": "PRECISION", "role": "讓對手下輪做白工，還倒扣。", "effect": "指定任一隊伍，使其在「下一輪遊戲」中獲得分數全部變為「負分」。", "tips": ["對象要挑「下一輪最可能拿高分」的隊，痛感才成立。", "接力、體力型環節就挑體能或專長最強那隊。", "打出時公開講清楚是「下一輪」，讓對手提前猶豫——這是心理戰。"], "warn": "只鎖定「下一輪」，當輪的分數完全不受影響。"}, {"no": "04", "name": "記憶洗腦射線", "en": "Neural Eraser", "cat": "精準打擊", "catEn": "PRECISION", "role": "拆掉對手一張底牌，同時補自己一張。", "effect": "指定任一隊伍，隨機抽取對方任一張道具卡。", "tips": ["打在手牌最多的隊，抽到強卡的機率最高。", "愈早用愈好；晚用只會抽到已經無關緊要的卡。", "「隨機」不可控：把它當擾亂工具，不要當成「一定拿到某張」。"], "warn": "抽到什麼要當場公開，否則賽後一定吵。"}, {"no": "05", "name": "賽博寄生蟲", "en": "Cyber Parasite", "cat": "精準打擊", "catEn": "PRECISION", "role": "寄生強隊：他愈強，你賺愈多。", "effect": "依附在指定隊伍身上，接下來的「 2 場」節目環節，獲得分數自動轉移給我方。", "tips": ["綁在「接下來兩場最可能拿分」的隊，等於借別人的實力賺分。", "跨度有兩場，愈早放收益愈大。", "公開標記綁定，讓對方知道自己拿分是在替你賺——可逼他放棄拼分。"], "warn": "對手若故意放掉那兩場，這張就只剩威嚇效果。"}, {"no": "06", "name": "平行宇宙置換艙", "en": "Universe Swapper", "cat": "精準打擊", "catEn": "PRECISION", "role": "全場最暴力的排名洗牌。", "effect": "【終極底牌】與指定隊伍「無條件交換」彼此的總分數（限在第二天使用）。", "tips": ["留到第二天尾聲、名次大致成形再開，太早開等於浪費一整天的佈局。", "找分數最高那隊交換；你是最後一名時，這一張就是冠軍。", "開之前先算：換完之後，對手的牌還有沒有辦法再翻你一次。"], "warn": "限定「第二天」使用——這是它唯一的枷鎖。"}, {"no": "07", "name": "重力反轉矩陣", "en": "Gravity Inverter", "cat": "精準打擊", "catEn": "PRECISION", "role": "斬首卡，專打當下的龍頭。", "effect": "指定最高分的一隊，將其分數直接減半。", "tips": ["等第一名拉開差距再打，減半的絕對值才大。", "不要當第一個出手的人：讓別人先消耗第一名的防禦。", "打完立刻看新排名——你可能變成新的第一名，接著換你被集火。"], "warn": "只能打「最高分」那隊，沒有挑人的空間。"}, {"no": "08", "name": "虛擬實境禁錮", "en": "VR Cage", "cat": "精準打擊", "catEn": "PRECISION", "role": "高風險高報酬的搶卡賭局。", "effect": "鎖定任一隊伍進行猜拳，猜贏可抽取對方一張道具卡。猜輸則自己分數減半。", "tips": ["只在我方分數本來就低時用：輸了減半也不痛。", "目標挑手牌多的隊；對方牌少，贏了也不划算。", "猜拳前把規則講死（贏了由誰挑哪一張），避免賽後各說各話。"], "warn": "這是全 20 張裡唯一「可能反傷自己」的卡。"}, {"no": "09", "name": "元宇宙金融海嘯", "en": "Metaverse Shock", "cat": "範圍擴散", "catEn": "AREA", "role": "一次打全場，人愈多賺愈大。", "effect": "全場無差別打擊：吸取全部隊伍各 1000 元到我方。", "tips": ["隊數愈多愈划算：五隊＝我方直接 +4000 。", "開場就打，讓全場同時落後你 1000 。", "它會同時得罪所有人——留到「你可能被圍攻之前」打出比較安全。"], "warn": "金額固定 1000 ，後期分數變大後影響力會稀釋。"}, {"no": "10", "name": "超新星脈衝炸彈", "en": "Supernova Pulse", "cat": "範圍擴散", "catEn": "AREA", "role": "把別人的手牌全部洗爛。", "effect": "指定任三個隊伍，引爆脈衝，使這三隊擁有的道具卡重新洗牌，再抽回各自張數。", "tips": ["挑「手牌明顯最強」的三隊，讓他們的佈局歸零重來。", "張數不變、內容全變：對手無法預測，談判時說的話也不可信。", "若你自己也在名單裡，先確認範圍——別把自己的牌一起洗掉。"], "warn": "洗牌後抽回的張數不變，所以是「亂」而不是「搶」。"}, {"no": "11", "name": "奈米病毒擴散", "en": "Nano Virus", "cat": "範圍擴散", "catEn": "AREA", "role": "讓前三名互相牽制，誰拿分誰連坐。", "effect": "投放給目前分數前三名的隊伍。只要這三隊在下次使用道具前，有人得分，其他兩隊就要連帶扣除同等分數。", "tips": ["中後段再打：前三名成形之後才有意義。", "若你也在前三名內，先算清楚自己會不會被綁住。", "它的價值是「讓別人不敢動」——時間對你有利。"], "warn": "連帶扣分是「同等分數」，得分的人拿多少，其他兩隊就掉多少。"}, {"no": "12", "name": "極光能源抽取器", "en": "Aurora Drainer", "cat": "範圍擴散", "catEn": "AREA", "role": "落後時的超級追分卡。", "effect": "向全場所有比我方分數高的隊伍，各強行抽取 2000 分，匯集至我方隊伍。", "tips": ["先讓自己成為分數最低的隊，受益隊數最多。", "2000 × 隊數一次進帳，差距大時最有效。", "追完你可能瞬間變第一，先準備好面對針對。"], "warn": "只抽「分數比你高」的隊；你若是第一，這張完全沒用。"}, {"no": "13", "name": "時間暫停力場", "en": "Chrono Stasis", "cat": "範圍擴散", "catEn": "AREA", "role": "借刀殺人，讓兩強互砍。", "effect": "指定任意兩個隊伍派代表進行「黑白配」， 3 戰 2 勝，勝方分數減半，敗方分數扣3000 分。", "tips": ["挑第一名與第二名互打，不管誰贏你都得利。", "猜拳是運氣：先想好最壞情況（你自己被扣分的機率為零才打）。", "絕對不要把自己放進名單裡。"], "warn": "敗方扣 3000 分，是全部卡裡單次最大的一次性打擊。"}, {"no": "14", "name": "生化毒霧迷音", "en": "Bio-Toxic Fog", "cat": "範圍擴散", "catEn": "AREA", "role": "把下一輪變成我方獨佔。", "effect": "下一個節目環節，所有加分項目都歸本隊所有。", "tips": ["挑「加分項最多」的環節再用，收益才最大化。", "最好搭一個你一定拿得到分的項目。", "要提前宣告，讓全場知道下輪白做——這會直接改變他們的策略。"], "warn": "「所有加分項目」＝全拿；即使你表現普通也能吃滿。"}, {"no": "15", "name": "反烏托邦集火令", "en": "Rebel Target", "cat": "圍攻利益", "catEn": "SIEGE", "role": "均貧富：把龍頭拉下來，全場分。", "effect": "發動群狼戰術：第一名的分數平均分給所有隊伍。", "tips": ["只在「你不是第一名」時用；你若是第一，這張傷的是自己。", "隊數愈多每人分得愈少，但差距被抹平就是你的收益。", "最適合倒數第二的隊——一次就可能翻到第一。"], "warn": "平均分給「所有隊伍」，包含第一名自己。"}, {"no": "16", "name": "天網共享竊聽器", "en": "SkyNet Share", "cat": "圍攻利益", "catEn": "SIEGE", "role": "結盟分贓，一次拉兩隊當共犯。", "effect": "聯合另外兩隊組成「駭客聯盟」，共同指定任何一隊，平分該隊 50% 的積分。", "tips": ["找「排名在你附近、也想拉下龍頭」的兩隊談判。", "目標選分數最高那隊： 50% 被三隊分掉，你獨拿 16.7% 。", "聯盟只是口頭承諾——先講好下一次互相不打，否則會被反咬。"], "warn": "要「聯合另外兩隊」才能成立，凑不到人就打不出去。"}, {"no": "17", "name": "正義聯盟重力壓制", "en": "Justice Pressure", "cat": "圍攻利益", "catEn": "SIEGE", "role": "三家均分：把高分拉下來、低分抬上去。", "effect": "挑選在場任 2 隊， 3 隊積分平均。", "tips": ["挑「一高一低」兩隊＋我方，等於同時拉低第一、墊高最後。", "你若是全場最低分，這張等於免費把你升到平均線。", "平均後三隊同分——之後「打最高分」的卡會變得很難判斷目標。"], "warn": "是「積分平均」不是「分數平分」，總分不變。"}, {"no": "18", "name": "星際海盜分贓令", "en": "", "cat": "圍攻利益", "catEn": "SIEGE", "role": "用投票合法抄掉別人的牌。", "effect": "針對道具卡最多者發起投票，其餘隊伍若超過半數通過，目標隊必須銷毀一張道具卡。", "tips": ["先數手牌：目標必須是「明顯最多」那隊，投票才容易過。", "投票前私下串聯，別讓目標有機會辯解。", "你自己手牌最多時千萬別提——這張是雙面刃。"], "warn": "要「超過半數」通過；平票或不通過，這張就白打了。"}, {"no": "19", "name": "量子共振詛咒", "en": "Resonance Curse", "cat": "圍攻利益", "catEn": "SIEGE", "role": "兩人分贓：你拿牌，盟友拿分。", "effect": "我方與另一隊共同發動。發動隊搶奪目標隊一張道具卡，合作隊伍搶奪目標隊 50%積分。", "tips": ["找「只想要分數、不在乎道具」的隊當盟友，條件最好談。", "目標挑「牌多、分也多」的隊，兩種收益同時成立。", "承諾要兌現——遊戲還會繼續，名聲本身就是資產。"], "warn": "必須有合作隊才發動；你拿的是牌，分數給對方。"}, {"no": "20", "name": "高維度審判法槌", "en": "High-Dim Judgment", "cat": "圍攻利益", "catEn": "SIEGE", "role": "一擊改變整場結局。", "effect": "【終極洗牌】將場上「第一名」與「最後一名」的分數對調！", "tips": ["留到最後一輪、名次確定時再開——這是最貴的一張。", "你在最後一名時打出＝直接變第一；你在中間時打出＝把冠軍送給別人。", "開之前先問：對調之後，還有誰手上有牌能再翻一次？"], "warn": "只對調「第一名」與「最後一名」，中間名次完全不動。"}];
+const CALC_CARDS = new Set(['01','02','06','07','09','12','15','16','17','20']);
+let cardJumpTarget = null;
+
+function buildCardGrid(){
+  const grid = document.getElementById('cgrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  CARDS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cchip' + (CALC_CARDS.has(c.no) ? ' hasCalc' : '');
+    b.dataset.no = c.no;
+    b.dataset.cat = c.cat;
+    b.innerHTML = `<span class="cn">${c.no}</span><span class="cs">${c.name.slice(0, 4)}</span>`;
+    b.onclick = () => openCard(c.no);
+    grid.appendChild(b);
+  });
+  // 讓算式區塊對得上編號
+  document.querySelectorAll('.op').forEach(op => {
+    const no = op.querySelector('.cno');
+    if (no) op.dataset.card = no.textContent.trim();
+  });
+}
+
+function openCard(no){
+  const c = CARDS.find(x => x.no === no);
+  if (!c) return;
+  document.getElementById('mNo').textContent = c.no;
+  document.getElementById('mName').textContent = c.name;
+  document.getElementById('mEn').textContent = c.en || '';
+  document.getElementById('mCat').textContent = c.cat + (c.catEn ? ' · ' + c.catEn : '');
+  document.getElementById('mRole').textContent = c.role ? '定位：' + c.role : '';
+  document.getElementById('mEff').textContent = c.effect || '';
+  const ul = document.getElementById('mTips');
+  ul.innerHTML = '';
+  (c.tips || []).forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+  ul.style.display = (c.tips && c.tips.length) ? '' : 'none';
+  const warn = document.getElementById('mWarn');
+  warn.textContent = c.warn ? ('⚠ ' + c.warn) : '';
+  warn.hidden = !c.warn;
+  const jump = document.getElementById('mJump');
+  const opsBox = document.getElementById('opsBox');
+  if (opsBox && !opsBox.open) opsBox.open = true;
+  cardJumpTarget = document.querySelector('.op[data-card="' + c.no + '"]');
+  jump.hidden = !cardJumpTarget;
+  const modal = document.getElementById('cardModal');
+  modal.hidden = false;
+  modal.querySelector('.mbody').scrollTop = 0;
+}
+
+function closeCard(){
+  document.getElementById('cardModal').hidden = true;
+  cardJumpTarget = null;
+}
+
+function jumpCalc(){
+  if (!cardJumpTarget) return;
+  const target = cardJumpTarget;
+  closeCard();
+  // 算式區若收起來，裡面的元素沒有版面 → 先展開再捲，否則 scrollIntoView 不會動
+  const box = document.getElementById('opsBox');
+  if (box && !box.open) box.open = true;
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.style.transition = 'box-shadow .3s';
+    target.style.boxShadow = '0 0 0 3px #7DD3FC';
+    setTimeout(() => { target.style.boxShadow = ''; }, 1800);
+  }, 80);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+buildCardGrid();
+
 </script>
 </body>
 </html>

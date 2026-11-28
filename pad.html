@@ -76,6 +76,22 @@
       display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.35}
   .op h4 .num{display:inline-flex;align-items:center;justify-content:center;flex:none;
       width:27px;height:27px;border-radius:999px;background:#1e3a5f;color:#d6e8ff;font-size:15px;font-weight:900}
+  /* 卡牌編號：大方塊、數字大、依分類配色 */
+  .op .cno{display:inline-flex;align-items:center;justify-content:center;flex:none;
+      min-width:44px;height:38px;padding:0 8px;border-radius:11px;
+      background:#1e3a5f;color:#eaf3ff;font-size:21px;font-weight:900;
+      font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .op.area{border-left-color:#A855F7}
+  .op.area .cno{background:#3b1d55;color:#f0d9ff}
+  .op.siege{border-left-color:#2DD4BF}
+  .op.siege .cno{background:#123f3a;color:#c9fff4}
+  .op .cname{font-size:19px;font-weight:900;color:#fff}
+  .op .cat{font-size:12.5px;font-weight:800;color:#a8bccf;background:#0d1725;
+      border:1px solid #2b3f57;border-radius:999px;padding:3px 9px}
+  .op .eff{font-size:14px;line-height:1.5;color:#b9cbdb;margin:8px 0 0}
+  .opsnote{font-size:13.5px;line-height:1.6;color:#a8bccf;background:#0d1725;
+      border:1px dashed #2b3f57;border-radius:12px;padding:10px 12px}
+  .opsnote b{color:#eaf3ff}
   .op.warn h4 .num{background:#4a3312;color:#ffd89a}
   .op h4 .tag{font-size:13px;font-weight:700;color:#a8bccf;background:#0d1725;
       border:1px solid #2b3f57;border-radius:999px;padding:3px 10px}
@@ -150,19 +166,22 @@
 </div>
 </details>
 
-<details class="card ops" id="opsBox"><summary>卡牌算式（點開）</summary>
+<details class="card ops" id="opsBox"><summary>卡牌算式（依卡牌編號排序）</summary>
 <div class="opsbody">
+  <div class="opsnote">有計算器的卡：<b>01 02 06 07 09 12 15 16 17 20</b><br>其餘 03 04 05 08 10 11 13 14 18 19 不涉及分數算式（抽卡／投票／下一輪效果），現場處理。</div>
+  <section class="op ".strip()>
+    <h4><span class="cno">01</span><span class="cname">量子糾纏複製器</span><span class="cat">精準打擊</span></h4>
+    <p class="eff">我方分數同步為全場最高分（對方不扣）</p>
 
-  <section class="op">
-    <h4><span class="num">1</span>同步為目前最高分<span class="tag">量子糾纏複製器</span></h4>
     <div class="oprow two">
       <select id="syncTeam"></select>
       <button class="big" onclick="op('syncmax',{team:v('syncTeam')})">套用</button>
     </div>
   </section>
+  <section class="op ".strip()>
+    <h4><span class="cno">02</span><span class="cname">黑洞引力晶片</span><span class="cat">精準打擊</span></h4>
+    <p class="eff">吸取對方總分 30% 給本隊（對方扣、我方加）</p>
 
-  <section class="op">
-    <h4><span class="num">2</span>吸取分數<span class="tag">黑洞引力晶片</span></h4>
     <div class="oprow two">
       <select id="fromTeam"></select>
       <select id="toTeam"></select>
@@ -171,35 +190,33 @@
       <label class="inline">百分比<input type="number" id="pctIn" value="30" inputmode="numeric"></label>
       <button class="big" onclick="op('transfer',{from:v('fromTeam'),to:v('toTeam'),pct:num('pctIn',30)})">吸取</button>
     </div>
-    <p class="hint">左邊＝被吸的隊、右邊＝得分的隊（預設 30%）</p>
+    <p class="hint">左邊＝被吸的隊、右邊＝得分的隊</p>
   </section>
+  <section class="op ".strip()>
+    <h4><span class="cno">06</span><span class="cname">平行宇宙置換艙</span><span class="cat">精準打擊</span></h4>
+    <p class="eff">與指定隊伍無條件交換總分（限第二天）</p>
 
-  <section class="op warn">
-    <h4><span class="num">3</span>減半<span class="tag">重力反轉矩陣</span></h4>
+    <div class="oprow two">
+      <select id="swapA"></select>
+      <select id="swapB"></select>
+    </div>
+    <div class="oprow one">
+      <button class="big warn" onclick="confirmOp('分數互換','swap_team_scores',{team_a:v('swapA'),team_b:v('swapB')})">互換</button>
+    </div>
+  </section>
+  <section class="op ".strip()>
+    <h4><span class="cno">07</span><span class="cname">重力反轉矩陣</span><span class="cat">精準打擊</span></h4>
+    <p class="eff">指定任意一隊（原為最高分隊），分數直接減半</p>
+
     <div class="oprow two">
       <select id="halfTeam"></select>
       <button class="big warn" onclick="confirmOp('減半','halve',{team:v('halfTeam')})">套用</button>
     </div>
   </section>
+  <section class="op area".strip()>
+    <h4><span class="cno">09</span><span class="cname">元宇宙金融海嘯</span><span class="cat">範圍擴散</span></h4>
+    <p class="eff">全場無差別：他隊各扣 N（原文 1000）給本隊</p>
 
-  <section class="op">
-    <h4><span class="num">4</span>多隊平均<span class="tag">正義聯盟重力壓制</span></h4>
-    <div class="chk" id="avgChk"></div>
-    <div class="oprow two">
-      <button class="big" onclick="op('average',{teams:checked('avg')})">平均</button>
-      <button class="big" onclick="checked('avg',false)">清除勾選</button>
-    </div>
-  </section>
-
-  <section class="op warn">
-    <h4><span class="num">5</span>首尾對調<span class="tag">高維度審判法槌</span></h4>
-    <div class="oprow one">
-      <button class="big warn" onclick="confirmOp('首尾對調','swap_extremes',{})">第一名 ↔ 最後一名 交換分數</button>
-    </div>
-  </section>
-
-  <section class="op warn">
-    <h4><span class="num">6</span>全場吸取<span class="tag">元宇宙金融海嘯</span></h4>
     <div class="oprow two">
       <select id="drainTeam"></select>
       <label class="inline">每隊扣<input type="number" id="drainVal" value="1000" inputmode="numeric"></label>
@@ -209,9 +226,32 @@
     </div>
     <p class="hint">他隊各扣 N、本隊加 N × 3</p>
   </section>
+  <section class="op area".strip()>
+    <h4><span class="cno">12</span><span class="cname">極光能源抽取器</span><span class="cat">範圍擴散</span></h4>
+    <p class="eff">向所有「分數比我方高」的隊各抽 N（原文 2000）</p>
 
-  <section class="op">
-    <h4><span class="num">7</span>平分目標隊分數<span class="tag">天網共享竊聽器</span></h4>
+    <div class="oprow two">
+      <select id="aboveTeam"></select>
+      <label class="inline">每隊抽<input type="number" id="aboveVal" value="2000" inputmode="numeric"></label>
+    </div>
+    <div class="oprow one">
+      <button class="big" onclick="op('drain_above',{team:v('aboveTeam'),value:num('aboveVal',2000)})">套用</button>
+    </div>
+    <p class="hint">只抽「分數比我方高」的隊；比我方低的不受影響</p>
+  </section>
+  <section class="op siege".strip()>
+    <h4><span class="cno">15</span><span class="cname">反烏托邦集火令</span><span class="cat">圍攻利益</span></h4>
+    <p class="eff">第一名的分數平均分給所有隊伍</p>
+
+    <div class="oprow one">
+      <button class="big warn" onclick="confirmOp('平分第一名','spread_leader',{})">四隊平分第一名分數</button>
+    </div>
+    <p class="hint">每隊 = 第一名分數 ÷ 4（含第一名自己）</p>
+  </section>
+  <section class="op siege".strip()>
+    <h4><span class="cno">16</span><span class="cname">天網共享竊聽器</span><span class="cat">圍攻利益</span></h4>
+    <p class="eff">聯合兩隊指定一隊，平分該隊 50% 積分</p>
+
     <div class="oprow">
       <select id="splitTarget"></select>
       <select id="ally1"></select>
@@ -223,16 +263,24 @@
     </div>
     <p class="hint">第一個＝被平分的隊，後兩個＝收分的盟友</p>
   </section>
+  <section class="op siege".strip()>
+    <h4><span class="cno">17</span><span class="cname">正義聯盟重力壓制</span><span class="cat">圍攻利益</span></h4>
+    <p class="eff">挑選任 2 隊（＋我方共 3 隊）積分平均</p>
 
-  <section class="op warn">
-    <h4><span class="num">8</span>兩隊分數互換<span class="tag">平行宇宙置換艙</span></h4>
-    <div class="oprow">
-      <select id="swapA"></select>
-      <select id="swapB"></select>
-      <button class="big warn" onclick="confirmOp('分數互換','swap_team_scores',{team_a:v('swapA'),team_b:v('swapB')})">互換</button>
+    <div class="chk" id="avgChk"></div>
+    <div class="oprow two">
+      <button class="big" onclick="op('average',{teams:checked('avg')})">平均</button>
+      <button class="big" onclick="checked('avg',false)">清除勾選</button>
     </div>
   </section>
+  <section class="op siege".strip()>
+    <h4><span class="cno">20</span><span class="cname">高維度審判法槌</span><span class="cat">圍攻利益</span></h4>
+    <p class="eff">場上第一名與最後一名的分數對調</p>
 
+    <div class="oprow one">
+      <button class="big warn" onclick="confirmOp('首尾對調','swap_extremes',{})">第一名 ↔ 最後一名 交換分數</button>
+    </div>
+  </section>
 </div>
 </details>
 
@@ -390,6 +438,18 @@ function applyAction(a){
     const a1 = teamOf(a.team_a), a2 = teamOf(a.team_b);
     const tmp = a1.score; a1.score = a2.score; a2.score = tmp;
     addLog(`分數互換：${a1.name} ↔ ${a2.name}`, card);
+  } else if (kind === 'drain_above'){
+    const t = teamOf(a.team); const v = Math.abs(parseInt(a.value || 2000));
+    const above = state.teams.filter(o => o.id !== t.id && o.score > t.score);
+    above.forEach(o => o.score -= v);
+    t.score += v * above.length;
+    addLog(`${t.name} 對高分隊各抽 ${v}（${above.map(o=>o.name).join('、')||'無'}）`, card);
+  } else if (kind === 'spread_leader'){
+    const top = Math.max(...state.teams.map(t=>t.score));
+    const share = Math.round(top / state.teams.length);
+    const before = state.teams.map(t=>`${t.name} ${t.score}`).join('／');
+    state.teams.forEach(t=>t.score = share);
+    addLog(`平分第一名分數 ${top} → 每隊 ${share}（原 ${before}）`, card);
   } else {
     undoStack.pop();
     return {ok:false, error:'未知動作：' + kind};
@@ -479,7 +539,7 @@ function buildTeams(){
     }
   });
   IDS.forEach(id=>{
-    ['syncTeam','fromTeam','toTeam','halfTeam','drainTeam','splitTarget','ally1','ally2','swapA','swapB'].forEach(sel=>{
+    ['syncTeam','fromTeam','toTeam','halfTeam','drainTeam','aboveTeam','splitTarget','ally1','ally2','swapA','swapB'].forEach(sel=>{
       const s=document.getElementById(sel);
       const o=document.createElement('option'); o.value=id; o.textContent=id+' 隊'; s.appendChild(o);
     });
